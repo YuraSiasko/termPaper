@@ -29,6 +29,9 @@ Weighted A\*, проходить контрольні точки, обходит
 | Зупинка | `Ctrl+C` у вікні запуску; після посадки все завершується само |
 | Модульні тести | `./scripts/test.sh` |
 | Графіки й таблиця | `python3 tools/plot_results.py results docs/figures` |
+| Політ із записом кадрів | `./scripts/run_mission.sh base frames_dir:=$HOME/frames/base` |
+| Відео з кадрів | `python3 tools/make_video.py ~/frames/base results/base base.mp4 "Базовий політ"` |
+| Знімки етапів | `python3 tools/make_snapshots.py ~/frames/obstacles results/obstacles docs/figures/stages.png` |
 
 Якщо на комп'ютері вже працює інша симуляція, запустіть політ в окремому мережевому
 просторі: `./scripts/isolated.sh ./scripts/run_mission.sh base`.
@@ -58,6 +61,14 @@ tools                         графіки та відео за журнала
 | `mission_logger` | телеметрія, події, підсумкові показники |
 
 Результат польоту: `results/<назва>/summary.json`, `events.jsonl`, `track.csv`.
+
+## Результати
+
+Журнали залікових польотів лежать у `results`, зведена таблиця - у `docs/figures/summary.csv`.
+Усі польоти завершилися посадкою без зіткнень. Суфікс `_r1` позначає додатковий запуск з тими самими параметрами.
+
+![Обхід перешкод](docs/figures/route_obstacles.png)
+![Вплив безпечного відступу](docs/figures/comparison.png)
 
 ## Як розширити
 
