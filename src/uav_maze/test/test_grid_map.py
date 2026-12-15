@@ -47,11 +47,14 @@ def test_inflation_at_border_does_not_wrap():
 
 
 def test_nearest_free():
+    grid = GridMap(np.zeros((5, 5), dtype=np.int8), 0.1, (0.0, 0.0))
     blocked = np.ones((5, 5), dtype=bool)
-    assert nearest_free(blocked, (2, 2), 2) is None
+    assert nearest_free(grid, blocked, (0.25, 0.25), 0.2) is None
     blocked[2, 4] = False
-    assert nearest_free(blocked, (2, 2), 2) == (2, 4)
-    assert nearest_free(blocked, (2, 2), 1) is None
+    assert nearest_free(grid, blocked, (0.26, 0.25), 0.2) == (2, 4)
+    assert nearest_free(grid, blocked, (0.25, 0.25), 0.1) is None
+    assert nearest_free(grid, blocked, (0.49, 0.21), 0.0) == (2, 4)
+    assert nearest_free(grid, blocked, (0.6, 0.2), 1.0) is None
 
 
 def test_diagonal_line_touches_corner_cells():

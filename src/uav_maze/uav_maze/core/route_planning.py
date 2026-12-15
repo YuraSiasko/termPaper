@@ -39,7 +39,7 @@ class Route:
 class RoutePlannerConfig:
     safety_margin: float = 0.5
     smoothing: str = "until_stable"
-    goal_snap: float = 0.15
+    goal_snap: float = 0.18
     escape_radius: float = 0.6
     recheck_slack: float = 0.1
     hard_margin: float = 0.3
@@ -59,8 +59,8 @@ class RoutePlanner:
     def build(self, grid: GridMap, start: Point, goal: Point) -> Route:
         began = time.perf_counter()
         blocked = grid.inflated(self.config.safety_margin)
-        start_cell = self._free_cell(grid, blocked, start, self.config.escape_radius)
-        goal_cell = self._free_cell(grid, blocked, goal, self.config.goal_snap)
+        start_cell = nearest_free(grid, blocked, start, self.config.escape_radius)
+        goal_cell = nearest_free(grid, blocked, goal, self.config.goal_snap)
         if start_cell is None or goal_cell is None:
             return Route(planning_ms=_elapsed_ms(began))
         result = self._planner.plan(blocked, start_cell, goal_cell, grid.data == UNKNOWN)
@@ -95,13 +95,6 @@ class RoutePlanner:
         margin = max(self.config.hard_margin,
                      self.config.safety_margin - self.config.recheck_slack)
         return grid.inflated(margin)
-
-    @staticmethod
-    def _free_cell(grid, blocked, point, radius):
-        cell = grid.world_to_cell(*point)
-        if not grid.contains(cell):
-            return None
-        return nearest_free(blocked, cell, radius / grid.resolution)
 
 
 def _elapsed_ms(began: float) -> float:

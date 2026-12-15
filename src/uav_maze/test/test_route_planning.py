@@ -32,7 +32,7 @@ def test_larger_margin_gives_longer_route(wall_grid):
 
 def test_goal_inside_margin_is_snapped_only_within_limit(wall_grid):
     goal = (4.6, 3.0)
-    route = planner(goal_snap=0.15).build(wall_grid, (1.0, 3.0), goal)
+    route = planner(goal_snap=0.18).build(wall_grid, (1.0, 3.0), goal)
     assert route.found and 0 < distance(route.points[-1], goal) <= 0.2
     assert not planner(goal_snap=0.05).build(wall_grid, (1.0, 3.0), (4.8, 3.0)).found
 

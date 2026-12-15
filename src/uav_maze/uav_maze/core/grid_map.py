@@ -70,18 +70,26 @@ class GridMap:
         return result
 
 
-def nearest_free(blocked: np.ndarray, cell: Cell, max_radius: float) -> Optional[Cell]:
-    """Найближча вільна клітина в радіусі max_radius (у клітинах) або None."""
-    radius = int(math.floor(max_radius))
-    best, best_distance = None, None
-    for dr in range(-radius, radius + 1):
-        for dc in range(-radius, radius + 1):
-            d = math.hypot(dr, dc)
-            r, c = cell[0] + dr, cell[1] + dc
-            if d > max_radius or not (0 <= r < blocked.shape[0] and 0 <= c < blocked.shape[1]):
-                continue
-            if not blocked[r, c] and (best is None or d < best_distance):
-                best, best_distance = (r, c), d
+def nearest_free(grid: GridMap, blocked: np.ndarray, point: Tuple[float, float],
+                 max_shift: float) -> Optional[Cell]:
+    """Вільна клітина з центром, найближчим до точки, або None.
+
+    Клітина самої точки приймається завжди, якщо вона вільна; інші - лише
+    коли зсув їхнього центра від точки не перевищує max_shift (м).
+    """
+    cell = grid.world_to_cell(*point)
+    if not grid.contains(cell):
+        return None
+    if not blocked[cell]:
+        return cell
+    radius = int(math.ceil(max_shift / grid.resolution))
+    best, best_shift = None, max_shift
+    for row in range(max(0, cell[0] - radius), min(blocked.shape[0], cell[0] + radius + 1)):
+        for col in range(max(0, cell[1] - radius), min(blocked.shape[1], cell[1] + radius + 1)):
+            x, y = grid.cell_to_world((row, col))
+            shift = math.hypot(x - point[0], y - point[1])
+            if not blocked[row, col] and shift <= best_shift:
+                best, best_shift = (row, col), shift
     return best
 
 

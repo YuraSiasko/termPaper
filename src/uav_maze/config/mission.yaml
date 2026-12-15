@@ -22,7 +22,7 @@ planner:
     unknown_cost: 2.0
     resolution: 0.05
     bounds: [-11.0, -11.0, 11.0, 11.0]
-    goal_snap: 0.15
+    goal_snap: 0.18
     replan_pause: 1.0
     plan_timeout: 20.0
     check_period: 0.3
