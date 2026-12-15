@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Відео польоту з кадрів камери Gazebo та журналу.
 
-python3 tools/make_video.py <каталог кадрів> <каталог польоту> <файл.mp4> [назва]
+python3 tools/make_video.py <каталог кадрів> <каталог польоту> <файл.mp4> [назва] [прискорення]
 """
 import re
 import subprocess
@@ -14,7 +14,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 from run_data import Run
 
-CAMERA_RATE, SPEEDUP = 5.0, 2
+CAMERA_RATE = 5.0
 CAMERA_HEIGHT, HALF_FOV = 46.0, 0.25
 WIDTH, HEIGHT, SIDE = 1920, 1080, 820
 INK, MUTED, PAPER = "#1f2328", "#57606a", "#ffffff"
@@ -73,8 +73,8 @@ def first_frame_time(files, run, samples=80):
 
 
 class Video:
-    def __init__(self, run, title):
-        self.run, self.title = run, title
+    def __init__(self, run, title, speed):
+        self.run, self.title, self.speed = run, title, speed
         self.maps = run.maps()
         self.plans = run.find("path", "planner")
         self.cancels = run.find("path_cancelled")
@@ -169,17 +169,18 @@ class Video:
                 text, color = f"Точка {event['number']}: похибка {event['error']:.3f} м", INK
             draw.text((left, top + 312 + row * 26), text.replace(".", ","), fill=color,
                       font=font(15))
-        draw.text((left, HEIGHT - 34), f"Відео прискорено ×{SPEEDUP}", fill=MUTED, font=font(14))
+        pace = "Відео в часі симуляції" if self.speed == 1 else f"Відео прискорено ×{self.speed:g}"
+        draw.text((left, HEIGHT - 34), pace, fill=MUTED, font=font(14))
 
 
-def main(frames, folder, output, title="Політ за маршрутом R09"):
-    video = Video(Run(folder), title)
+def main(frames, folder, output, title="Політ за маршрутом R09", speed=1):
+    video = Video(Run(folder), title, float(speed))
     files = sorted(Path(frames).rglob("*.png"), key=frame_number)
     shift = first_frame_time(files, video.run)
     print(f"кадрів: {len(files)}, перший кадр: {shift:.1f} с")
     begin, end = video.run.takeoff - 4.0, video.run.find("finished")[0]["t"] + 2.0
     command = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
-               "-s", f"{WIDTH}x{HEIGHT}", "-r", str(CAMERA_RATE * SPEEDUP), "-i", "-",
+               "-s", f"{WIDTH}x{HEIGHT}", "-r", str(CAMERA_RATE * video.speed), "-i", "-",
                "-c:v", "libx264", "-preset", "medium", "-crf", "23", "-pix_fmt", "yuv420p",
                str(output)]
     with subprocess.Popen(command, stdin=subprocess.PIPE) as encoder:
@@ -192,4 +193,4 @@ def main(frames, folder, output, title="Політ за маршрутом R09")
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:5])
+    main(*sys.argv[1:6])
