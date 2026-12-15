@@ -10,10 +10,12 @@ from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 
-# Камера над лабіринтом для відеозапису; кадри зберігає сам Gazebo.
+# Камера над лабіринтом для відеозапису; кадри зберігає сам Gazebo, але лише
+# тоді, коли на тему камери хтось підписаний.
 CAMERA = """
     <model name="overview_camera"><static>true</static><pose>0 0 46 0 1.5708 1.5708</pose>
       <link name="link"><sensor name="camera" type="camera"><update_rate>5</update_rate>
+        <topic>overview</topic>
         <camera><horizontal_fov>0.5</horizontal_fov>
           <image><width>1440</width><height>1440</height></image>
           <clip><near>1</near><far>100</far></clip>
@@ -52,7 +54,9 @@ def start(context):
     sitl = share("ardupilot_sitl") / "config" / "default_params"
     defaults = ",".join(str(sitl / name) for name in (
         "copter.parm", "gazebo-iris.parm", "dds_udp.parm", "dds_use_ns.parm"))
-    return [
+    recorder = [Node(package="ros_gz_bridge", executable="parameter_bridge", name="overview_bridge",
+                     arguments=["/overview@sensor_msgs/msg/Image[gz.msgs.Image"])] if frames else []
+    return recorder + [
         include(share("ros_gz_sim") / "launch" / "gz_sim.launch.py",
                 gz_args=f"-v2 -s -r {world_file}"),
         include(share("ardupilot_gz_bringup") / "launch" / "robots" / "robot.launch.py",
