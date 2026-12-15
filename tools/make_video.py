@@ -6,6 +6,7 @@ python3 tools/make_video.py <каталог кадрів> <каталог пол
 import re
 import subprocess
 import sys
+import textwrap
 from pathlib import Path
 
 import numpy as np
@@ -13,7 +14,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 from run_data import Run
 
-CAMERA_RATE, SPEEDUP = 5.0, 4
+CAMERA_RATE, SPEEDUP = 5.0, 2
 CAMERA_HEIGHT, HALF_FOV = 46.0, 0.25
 WIDTH, HEIGHT, SIDE = 1920, 1080, 820
 INK, MUTED, PAPER = "#1f2328", "#57606a", "#ffffff"
@@ -145,7 +146,7 @@ class Video:
         track, number = self.run.track, sum(1 for g in self.goals if g["t"] <= t)
         waiting = any(c["t"] <= t < c["t"] + 1.2 for c in self.cancels)
         state = "ЗУПИНКА: шлях перекрито" if waiting else STATES.get(track["state"][index], "")
-        draw.text((left, top), self.title, fill=INK, font=font(19, True))
+        draw.text((left, top), textwrap.fill(self.title, 24), fill=INK, font=font(17, True))
         draw.text((left, top + 60), state, fill=DYNAMIC if waiting else TRACK, font=font(18, True))
         replans = sum(1 for p in self.plans if p["t"] <= t and p["replan"])
         rows = [("Час симуляції", f"{max(0.0, t - self.run.takeoff):.0f} с"),
@@ -161,8 +162,9 @@ class Video:
         events = [e for e in self.run.obstacles + self.waypoints if e["t"] <= t]
         for row, event in enumerate(sorted(events, key=lambda e: e["t"])[-6:]):
             if event["event"] == "spawned":
-                kind = "Динамічна" if event["name"].startswith("dynamic") else "Статична"
-                text, color = f"{kind} ({event['x']:.2f}; {event['y']:.2f})", DYNAMIC
+                dynamic = event["name"].startswith("dynamic")
+                kind, color = ("Динамічна", DYNAMIC) if dynamic else ("Статична", TRACK)
+                text = f"{kind} ({event['x']:.2f}; {event['y']:.2f})".replace("-", "−")
             else:
                 text, color = f"Точка {event['number']}: похибка {event['error']:.3f} м", INK
             draw.text((left, top + 312 + row * 26), text.replace(".", ","), fill=color,
