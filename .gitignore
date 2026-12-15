@@ -1,0 +1,11 @@
+build/
+install/
+log/
+__pycache__/
+*.pyc
+.coverage
+.pytest_cache/
+results/**/map_*.npz
+video/
+docs/*.docx
+docs/*.pdf

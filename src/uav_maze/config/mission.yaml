@@ -1,0 +1,64 @@
+# Базові параметри варіанта 23: R09, алгоритм C, відступ 0,5 м, швидкість 0,5 м/с.
+mission_manager:
+  ros__parameters:
+    route_id: R09
+    tolerance: 0.20
+    settle_time: 1.5
+    altitude: 1.5
+    hover_time: 3.0
+    hold_time: 1.0
+    ekf_settle: 20.0
+    system_timeout: 300.0
+    prearm_timeout: 200.0
+    takeoff_timeout: 40.0
+    leg_timeout: 240.0
+    mission_timeout: 900.0
+    landing_timeout: 90.0
+
+planner:
+  ros__parameters:
+    algorithm: C
+    smoothing: until_stable    # off | single | until_stable
+    unknown_cost: 2.0
+    resolution: 0.05
+    bounds: [-11.0, -11.0, 11.0, 11.0]
+    goal_snap: 0.15
+    replan_pause: 1.0
+    plan_timeout: 20.0
+    check_period: 0.3
+    lidar_range: 8.0
+    min_altitude: 0.8
+
+follower:
+  ros__parameters:
+    max_speed: 0.5
+    min_speed: 0.10
+    approach_gain: 0.5
+    corner_speed: 0.15
+    cross_gain: 0.8
+    max_acceleration: 0.4
+    control_period: 0.05
+    stop_distance: 0.35
+    stop_sector: 0.5
+
+safety_monitor:
+  ros__parameters:
+    critical_distance: 0.25
+    critical_count: 3
+    odometry_timeout: 2.0
+    scan_timeout: 2.0
+    map_timeout: 30.0
+    tf_timeout: 5.0
+    clock_timeout: 30.0
+
+obstacle_spawner:
+  ros__parameters:
+    world: maze
+    algorithm: C
+    height: 3.0
+    seed: 0                    # 0 - нове випадкове місце в кожному польоті
+
+mission_logger:
+  ros__parameters:
+    min_altitude: 0.8
+    sample_period: 0.2
