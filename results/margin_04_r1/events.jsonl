@@ -1,0 +1,41 @@
+{"source": "mission", "event": "state", "t": 0.0, "state": "WAITING_FOR_SYSTEM"}
+{"source": "mission", "event": "route", "t": 0.011000000000000001, "start": [0.0, 0.0], "targets": [[-4.6, -0.5], [-6.4, 1.4], [-8.2, 0.4], [-7.8, -0.8], [-4.6, -1.4]], "adjusted": {"4": [7.8, 0.8]}}
+{"source": "obstacles", "event": "static_ready", "t": 1.0010000000000001, "count": 0}
+{"source": "mission", "event": "state", "t": 2.0010000000000003, "state": "PREARM_CHECK"}
+{"source": "mission", "event": "state", "t": 22.101000000000003, "state": "SETTING_GUIDED"}
+{"source": "mission", "event": "state", "t": 22.201, "state": "ARMING"}
+{"source": "mission", "event": "state", "t": 22.301000000000002, "state": "TAKING_OFF"}
+{"source": "mission", "event": "takeoff_started", "t": 22.401}
+{"source": "mission", "event": "state", "t": 27.401000000000003, "state": "HOVERING"}
+{"source": "mission", "event": "state", "t": 30.501, "state": "NAVIGATING"}
+{"source": "planner", "event": "path", "t": 30.601000000000003, "goal": [-4.6, -0.5], "position": [0.001189515505299444, 0.002197111506367987], "replan": false, "reason": null, "planning_ms": 278.70019799956935, "expanded": 17376, "length": 12.92340796438815, "straight_moves": 130, "diagonal_moves": 101, "turns": 6, "points": [[0.001189515505299444, 0.002197111506367987], [1.375, 3.7250000000000014], [1.4250000000000007, 3.9750000000000014], [1.2750000000000004, 4.275], [1.0250000000000004, 4.375], [-0.9249999999999989, 4.375], [-1.174999999999999, 4.275], [-4.6, -0.5]]}
+{"source": "planner", "event": "path_cancelled", "t": 38.401, "goal": [-4.6, -0.5], "position": [1.1430706661903283, 3.0970005906192886], "reason": "path_blocked"}
+{"source": "planner", "event": "path", "t": 39.611000000000004, "goal": [-4.6, -0.5], "position": [1.245713914674323, 3.3783055648157494], "replan": true, "reason": "path_blocked", "planning_ms": 344.39340100288973, "expanded": 17994, "length": 9.640086779483019, "straight_moves": 85, "diagonal_moves": 83, "turns": 6, "points": [[1.245713914674323, 3.3783055648157494], [1.4750000000000014, 3.875], [1.4750000000000014, 4.175000000000001], [1.325000000000001, 4.475000000000001], [1.075000000000001, 4.575000000000001], [-0.9249999999999989, 4.425000000000001], [-1.2249999999999996, 4.275], [-4.6, -0.5]]}
+{"source": "planner", "event": "path_cancelled", "t": 42.901, "goal": [-4.6, -0.5], "position": [1.4858998333804123, 4.066391659282266], "reason": "path_blocked"}
+{"source": "planner", "event": "path", "t": 44.101000000000006, "goal": [-4.6, -0.5], "position": [1.466185224469966, 4.175329690807562], "replan": true, "reason": "path_blocked", "planning_ms": 534.8376000001736, "expanded": 31719, "length": 13.146739697035716, "straight_moves": 132, "diagonal_moves": 107, "turns": 4, "points": [[1.466185224469966, 4.175329690807562], [1.375, 4.425000000000001], [-0.5249999999999986, 7.475000000000001], [-0.9749999999999996, 7.475000000000001], [-1.2749999999999986, 7.324999999999999], [-4.6, -0.5]]}
+{"source": "planner", "event": "path_cancelled", "t": 52.501000000000005, "goal": [-4.6, -0.5], "position": [-0.35826949870522123, 7.203833315254169], "reason": "path_blocked"}
+{"source": "planner", "event": "path", "t": 53.701, "goal": [-4.6, -0.5], "position": [-0.4618572161046448, 7.375716300216252], "replan": true, "reason": "path_blocked", "planning_ms": 578.319600001123, "expanded": 22182, "length": 9.642973301308686, "straight_moves": 117, "diagonal_moves": 63, "turns": 4, "points": [[-0.4618572161046448, 7.375716300216252], [-0.8249999999999993, 7.475000000000001], [-1.125, 7.475000000000001], [-1.375, 7.375], [-2.375, 6.574999999999999], [-4.6, -0.5]]}
+{"source": "planner", "event": "path_cancelled", "t": 56.401, "goal": [-4.6, -0.5], "position": [-0.9622452645441739, 7.502003472400542], "reason": "path_blocked"}
+{"source": "planner", "event": "path", "t": 57.601000000000006, "goal": [-4.6, -0.5], "position": [-1.0841908402919993, 7.468195472640631], "replan": true, "reason": "path_blocked", "planning_ms": 269.49450799656915, "expanded": 11853, "length": 9.478827607439804, "straight_moves": 103, "diagonal_moves": 63, "turns": 3, "points": [[-1.0841908402919993, 7.468195472640631], [-1.375, 7.375], [-4.5249999999999995, 4.175000000000001], [-4.574999999999999, 4.025], [-4.6, -0.5]]}
+{"source": "mission", "event": "waypoint", "t": 81.40100000000001, "number": 1, "error": 0.04901238551976249, "actual": [-4.596175489491789, -0.45113705848282964], "target": [-4.6, -0.5]}
+{"source": "mission", "event": "state", "t": 81.40100000000001, "state": "HOLDING"}
+{"source": "mission", "event": "state", "t": 82.40100000000001, "state": "NAVIGATING"}
+{"source": "planner", "event": "path", "t": 82.501, "goal": [-6.4, 1.4], "position": [-4.588256405661601, -0.4775326154269155], "replan": false, "reason": null, "planning_ms": 54.58329999964917, "expanded": 39, "length": 2.609126975372808, "straight_moves": 1, "diagonal_moves": 37, "turns": 0, "points": [[-4.588256405661601, -0.4775326154269155], [-6.4, 1.4]]}
+{"source": "mission", "event": "waypoint", "t": 90.90100000000001, "number": 2, "error": 0.04540526800821262, "actual": [-6.369197111273703, 1.3666410370512967], "target": [-6.4, 1.4]}
+{"source": "mission", "event": "state", "t": 90.90100000000001, "state": "HOLDING"}
+{"source": "mission", "event": "state", "t": 91.90100000000001, "state": "NAVIGATING"}
+{"source": "planner", "event": "path", "t": 92.101, "goal": [-8.2, 0.4], "position": [-6.385767063117401, 1.3881187565701785], "replan": false, "reason": null, "planning_ms": 423.6865980019502, "expanded": 27065, "length": 13.895039821507366, "straight_moves": 249, "diagonal_moves": 25, "turns": 6, "points": [[-6.385767063117401, 1.3881187565701785], [-6.425, 7.074999999999999], [-6.575, 7.375], [-6.825, 7.475000000000001], [-6.975, 7.475000000000001], [-7.225, 7.375], [-7.574999999999999, 7.125], [-8.2, 0.4]]}
+{"source": "mission", "event": "waypoint", "t": 126.20100000000001, "number": 3, "error": 0.04814985613035003, "actual": [-8.197786416511711, 0.4480989469064946], "target": [-8.2, 0.4]}
+{"source": "mission", "event": "state", "t": 126.20100000000001, "state": "HOLDING"}
+{"source": "mission", "event": "state", "t": 127.20100000000001, "state": "NAVIGATING"}
+{"source": "planner", "event": "path", "t": 127.20100000000001, "goal": [-7.8, -0.8], "position": [-8.194329130276035, 0.4204810962010123], "replan": false, "reason": null, "planning_ms": 38.853399997606175, "expanded": 26, "length": 1.2826026544367821, "straight_moves": 17, "diagonal_moves": 8, "turns": 0, "points": [[-8.194329130276035, 0.4204810962010123], [-7.8, -0.8]]}
+{"source": "mission", "event": "waypoint", "t": 133.101, "number": 4, "error": 0.04098616212727199, "actual": [-7.81325852463129, -0.7612175682747394], "target": [-7.8, -0.8]}
+{"source": "mission", "event": "state", "t": 133.101, "state": "HOLDING"}
+{"source": "mission", "event": "state", "t": 134.101, "state": "NAVIGATING"}
+{"source": "planner", "event": "path", "t": 134.101, "goal": [-4.6, -1.4], "position": [-7.808678848332081, -0.7873520138006679], "replan": false, "reason": null, "planning_ms": 284.131989999878, "expanded": 13758, "length": 18.721011865353898, "straight_moves": 302, "diagonal_moves": 54, "turns": 6, "points": [[-7.808678848332081, -0.7873520138006679], [-7.574999999999999, 6.975000000000001], [-7.375, 7.425000000000001], [-7.125, 7.525000000000002], [-6.875, 7.525000000000002], [-6.625, 7.425000000000001], [-4.574999999999999, 5.375], [-4.6, -1.4]]}
+{"source": "mission", "event": "waypoint", "t": 178.603, "number": 5, "error": 0.04426988059489757, "actual": [-4.601534419702892, -1.355756719334323], "target": [-4.6, -1.4]}
+{"source": "mission", "event": "state", "t": 178.603, "state": "HOLDING"}
+{"source": "mission", "event": "state", "t": 179.603, "state": "LANDING"}
+{"source": "mission", "event": "state", "t": 179.703, "state": "WAITING_FOR_LANDING"}
+{"source": "mission", "event": "state", "t": 184.703, "state": "FINISHED"}
+{"source": "mission", "event": "finished", "t": 184.703, "success": true, "reason": null, "position": [-4.601557020123119, -1.3937095176501273]}
